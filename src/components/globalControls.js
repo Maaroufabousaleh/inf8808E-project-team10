@@ -9,6 +9,10 @@ export function mountGlobalControls(container, store) {
   if (!container) return
   container.replaceChildren()
 
+  const inner = document.createElement('div')
+  inner.className = 'global-controls-inner'
+  container.appendChild(inner)
+
   const scopeGroup = document.createElement('div')
   scopeGroup.className = 'control-group'
 
@@ -34,7 +38,7 @@ export function mountGlobalControls(container, store) {
   toggle.appendChild(roleBtn)
   toggle.appendChild(industryBtn)
   scopeGroup.appendChild(toggle)
-  container.appendChild(scopeGroup)
+  inner.appendChild(scopeGroup)
 
   const minGroup = document.createElement('div')
   minGroup.className = 'control-group'
@@ -53,17 +57,17 @@ export function mountGlobalControls(container, store) {
     minSelect.appendChild(opt)
   })
   minGroup.appendChild(minSelect)
-  container.appendChild(minGroup)
+  inner.appendChild(minGroup)
 
   const resetBtn = document.createElement('button')
   resetBtn.type = 'button'
   resetBtn.className = 'small-button'
   resetBtn.textContent = 'Reset all'
-  container.appendChild(resetBtn)
+  inner.appendChild(resetBtn)
 
   const summary = document.createElement('p')
   summary.className = 'summary-text'
-  container.appendChild(summary)
+  inner.appendChild(summary)
 
   function render() {
     const { scope, minValidN, pinnedCohorts } = store.getState()
